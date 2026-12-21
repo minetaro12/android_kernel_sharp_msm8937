@@ -1,0 +1,116 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+#include "sharp-shdisp-dsi-panel-andy-qe-1080p-video.dtsi"
+#include "sharp-shdisp-dsi-panel-andy-db-1080p-video.dtsi"
+#include "sharp-shdisp-leds-gpio.dtsi"
+
+&lab_regulator {
+	/delete-property/ qcom,qpnp-lab-use-default-voltage;
+	qcom,qpnp-lab-init-voltage = <5400000>;
+	qcom,qpnp-lab-init-lcd-voltage = <5400000>;
+	qcom,qpnp-lab-max-precharge-time = <500>;
+};
+
+&ibb_regulator {
+	/delete-property/ qcom,qpnp-ibb-use-default-voltage;
+	qcom,qpnp-ibb-init-voltage = <5400000>;
+	qcom,qpnp-ibb-init-lcd-voltage = <5400000>;
+	qcom,qpnp-ibb-lab-pwrup-delay = <4000>;
+	qcom,qpnp-ibb-lab-pwrdn-delay = <1000>;
+};
+
+&dsi_panel_pwr_supply {
+
+	/delete-node/qcom,panel-supply-entry@0;
+	/delete-node/qcom,panel-supply-entry@1;
+
+	qcom,panel-supply-entry@2 {
+		qcom,supply-pre-on-sleep   = <10>;
+		qcom,supply-post-on-sleep  = <8>;           // lab(4) + ibb(4)
+		qcom,supply-post-off-sleep = <6>;            // ibb(1) + dischage completly(2)
+	};
+
+	qcom,panel-supply-entry@3 {
+//		qcom,supply-post-on-sleep = <4>;             // added lab-sleep
+//		qcom,supply-pre-off-sleep   = <5>;           // after LCD RESET
+//		qcom,supply-post-off-sleep = <3>;            // added lab-sleep
+
+	};
+};
+
+&dsi_shdisp_andy_qe_video {
+	qcom,mdss-pan-physical-width-dimension = <62>;
+	qcom,mdss-pan-physical-height-dimension = <110>;
+};
+
+
+&mdss_mdp {
+	qcom,mdss-pref-prim-intf = "dsi";
+};
+
+
+&mdss_dsi {
+	hw-config = "single_dsi";
+};
+
+&mdss_dsi0 {
+	qcom,dsi-pref-prim-pan=<&dsi_shdisp_andy_qe_video>;
+
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-1;
+	/delete-property/ qcom,platform-te-gpio;
+
+	/delete-property/ vdd-supply;
+	/delete-property/ vddio-supply;
+	sharp,panel-vddio-supply-gpio = <&tlmm 95 0>;
+
+	qcom,platform-reset-gpio = <&tlmm 132 0>;
+
+	/delete-property/qcom,platform-enable-gpio;
+	/delete-property/qcom,platform-bklight-en-gpio;
+};
+
+&mdss_dsi0_pll {
+	/delete-property/ qcom,dsi-pll-ssc-en;
+	/delete-property/ qcom,dsi-pll-ssc-mode;
+};
+
+&mdss_dsi1 {
+	qcom,dsi-pref-prim-pan=<&dsi_shdisp_andy_qe_video>;
+
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-1;
+	/delete-property/ qcom,platform-te-gpio;
+
+	status = "disabled";
+};
+
+&mdss_dsi1_pll {
+	/delete-property/ qcom,dsi-pll-ssc-en;
+	/delete-property/ qcom,dsi-pll-ssc-mode;
+};
+
+&tlmm {
+	/delete-node/wsa-vi;
+};
+
+&wled {
+	qcom,fs-curr-ua = <22500>;
+};
+
+&spmi_bus {
+	qcom,pmi8950@2 {
+		/delete-node/qcom,leds@a100;
+	};
+};

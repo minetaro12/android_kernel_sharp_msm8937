@@ -1,0 +1,428 @@
+/*
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*****************************************/
+/*  pm8940: qcom,pm8937 alias            */
+/*****************************************/
+
+&spmi_bus {
+
+	qcom,pm8937@0 {
+		qcom,power-on@800 {
+			qcom,pon_2 {
+				linux,code = <115>;
+			};
+		};
+	};
+
+	qcom,pm8937@1 {
+	};
+};
+
+
+/*****************************************/
+/*  pm8937-gpios: qpnp-pin               */
+/*****************************************/
+
+&pm8937_gpios {
+
+	gpio@c000 { /* GPIO_01 */
+		/* O/NP/L */	/* LCD_CLK */
+		qcom,mode = <1>;			/* DIG_OUT */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <5>;			/* NO_PULL */
+		qcom,vin-sel = <0>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <2>;			/* SPECIAL FUNCTION 1 */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c100 { /* GPIO_02 */
+		/* I/PD/L */	/* - */
+		qcom,mode = <0>;			/* DIG_IN */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <4>;			/* PULL_DN */
+		qcom,vin-sel = <0>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <0>;			/* CONSTANT */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c200 { /* GPIO_03 */
+		/* UIM_BATT_ALARM */
+		/* Qualcomm Settings */
+	};
+
+	gpio@c300 { /* GPIO_04 */
+		/* I/NP/H */	/* LCD_DETIN */
+		qcom,mode = <0>;			/* DIG_IN */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <5>;			/* NO_PULL */
+		qcom,vin-sel = <3>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <0>;			/* CONSTANT */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c400 { /* GPIO_05 */
+		/* I/NP/L */	/* NFC_CLK_EN */
+		qcom,mode = <0>;			/* DIG_IN */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <5>;			/* NO_PULL */
+		qcom,vin-sel = <3>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <2>;			/* QPNP_PIN_SEL_FUNC_1 */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c500 { /* GPIO_06 */
+		/* I/PD/L */	/* - */
+		qcom,mode = <0>;			/* DIG_IN */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <4>;			/* PULL_DN */
+		qcom,vin-sel = <3>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <0>;			/* CONSTANT */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c600 { /* GPIO_07 */
+		/* O/NP/L */	/* SD_PWR_EN */
+		qcom,mode = <1>;			/* DIG_OUT */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <5>;			/* NO_PULL */
+		qcom,vin-sel = <3>;			/* L5 */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <0>;			/* CONSTANT */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+	gpio@c700 { /* GPIO_08 */
+		/* I/PD/L */	/* NFC_SERVICE */
+		qcom,mode = <0>;			/* DIG_IN */
+		qcom,output-type = <0>;		/* CMOS */
+		qcom,invert = <0>;			/* DISABLE */
+		qcom,pull = <4>;			/* PULL_DN */
+		qcom,vin-sel = <0>;			/* VPH_PWR */
+		qcom,out-strength = <1>;	/* LOW */
+		qcom,src-sel = <0>;			/* CONSTANT */
+		qcom,master-en = <1>;		/* ENABLE */
+		status = "okay";
+	};
+
+};
+
+/*****************************************/
+/*  pm8937-mpps: qpnp-pin                */
+/*****************************************/
+
+&pm8937_mpps {
+
+	mpp@a000 { /* MPP_01 */
+		/* VDD_PX_BIAS_MPP_1 */
+		/* Qualcomm Settings */
+	};
+
+	mpp@a100 { /* MPP_02 */
+		/* MSM_THERM */
+		qcom,mode = <4>;		/* Analog Input */
+		qcom,src-sel = <1>;		/* MPP is always enabled */
+		qcom,ain-route = <1>;	/* QPNP_PIN_AIN_AMUX_CH6 */
+		qcom,master-en = <1>;	/* ENABLE */
+		status = "okay";
+	};
+
+	mpp@a200 { /* MPP_03 */
+		/* VREF_DAC_MPP_3 */
+		/* Qualcomm Settings */
+	};
+
+	mpp@a300 { /* MPP_04 */
+		/* LCD_THERM */
+		qcom,mode = <4>;		/* Analog Input */
+		qcom,src-sel = <1>;		/* MPP is always enabled */
+		qcom,ain-route = <3>;	/* QPNP_PIN_AIN_AMUX_CH8 */
+		qcom,master-en = <1>;	/* ENSABLE */
+		status = "okay";
+	};
+
+};
+/*****************************************/
+/*  pm8937: rpm-regulator                */
+/*****************************************/
+//&pm8937_l1 { /* 8950_l1 */
+//	/* RF ICs */
+//	/* Qualcomm Settings */
+//};
+
+&pm8937_l2 { /* 8950_l2 */
+	/* LPDDR,eMMC,MIPI_CSI/DSI,USB_CORE,P1 */
+	/* Qualcomm Settings */
+};
+
+//&pm8937_l3 { /* 8950_l3 */
+//	/* VDDMX,PLL1,EBI_CDC */
+//	/* Qualcomm Settings */
+//};
+
+//&pm8937_l4 { /* 8950_l4 */
+//	/* RF ICs */
+//	/* Qualcomm Settings */
+//};
+
+&pm8937_l5 { /* 8950_l5 */
+	/* Most digital I/Os,P3,P7,eMMC,WLAN */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l6 { /* 8950_l6 */
+	/* DSI_PLL,QFP_ROM */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l7 { /* 8950_l7 */
+	/* VDD_A2,PLL2,PM_CLK_driver */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l8 { /* 8950_l8 */
+	/* eMMC_VCCM */
+	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <2900000>;
+	regulator-max-microvolt = <2900000>;
+	qcom,init-voltage = <2900000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&pm8937_l9 { /* 8950_l9 */
+	/* WCN */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l10 { /* 8950_l10 */
+	/* Touch_Panel(VDDA) */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <3000000>;
+	regulator-max-microvolt = <3000000>;
+	qcom,init-voltage = <3000000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&pm8937_l11 { /* 8950_l11 */
+	/* Prox & ALS, DTV ANT */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <2950000>;
+	regulator-max-microvolt = <2950000>;
+	qcom,init-voltage = <2950000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&pm8937_l12 { /* 8950_l12 */
+	/* MSM P2,SDC2 */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l13 { /* 8950_l13 */
+	/* MSM_USB(3P3) */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l14 { /* 8950_l14 */
+	/* P5,UIM1 */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l15 { /* 8950_l15 */
+	/* Fingerprint sensor */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+	qcom,auto-mode-enable = <1>;
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+	qcom,init-voltage = <3300000>;
+//	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&pm8937_l16 { /* 8950_l16 */
+	/* PMIC_HKADC */
+	/* Qualcomm Settings */
+};
+
+&pm8937_l17 { /* 8950_l17 */
+	/* CAM_AF Motor Driver */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+	qcom,init-voltage = <2800000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+//&pm8937_l18 { /* 8950_l18 */
+//	/* RF_front_end */
+//	/* Qualcomm Settings */
+//};
+
+&pm8937_l19 { /* 8950_l19 */
+	/* VDD_A1,VDD_WLAN,WCN */
+	/* Qualcomm Settings */
+};
+
+//&pm8937_l20 { /* 8950_l20 */
+//	/* PMIC_XO */
+//	/* Qualcomm Settings */
+//};
+
+//&pm8937_l21 { /* 8950_l21 */
+//	/* PMIC_RF_CLK_Buffer */
+//	/* Qualcomm Settings */
+//};
+
+&pm8937_l22 { /* 8950_l22 */
+	/* Camera_analog */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+	qcom,init-voltage = <2800000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&pm8937_l23 { /* 8950_l23 */
+	/* Camera_digital */
+//	regulator-always-on;
+	qcom,pull-down-enable = <1>;
+//	qcom,auto-mode-enable = <0>;
+	regulator-min-microvolt = <1200000>;
+	regulator-max-microvolt = <1200000>;
+	qcom,init-voltage = <1200000>;
+	qcom,hpm-enable = <1>;
+	status = "okay";
+};
+
+&eldo2_pm8937 {
+	status = "disabled";
+};
+/*****************************************/
+/*  qpnp-adc-voltage                     */
+/*****************************************/
+
+&pm8937_vadc {
+	chan@36 {
+		label = "pa_therm0";
+		reg = <0x36>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <18>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+
+	chan@32 {
+		label = "xo_therm";
+		reg = <0x32>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <17>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+		qcom,vadc-thermal-node;
+	};
+
+	chan@11 {
+		label = "msm_therm";
+		reg = <0x11>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <18>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+		qcom,vadc-thermal-node;
+	};
+
+	chan@13 {
+		label = "lcd_therm";
+		reg = <0x13>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <18>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+		qcom,vadc-thermal-node;
+	};
+};
+
+
+/*****************************************/
+/*  qpnp-vadc-tm                         */
+/*****************************************/
+
+&pm8937_adc_tm {
+	chan@36 {
+		label = "pa_therm0";
+		reg = <0x36>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <18>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+		qcom,btm-channel-number = <0x48>;
+		qcom,thermal-node;
+	};
+};
+
+/*****************************************/
+/*  SHARP Device Drivers                 */
+/*****************************************/
+&soc {
+	/*---------------------------------------*/
+	/*  Battery Control Driver               */
+	/*---------------------------------------*/
+	sharp,shbatt {
+		compatible = "sharp,shbatt";
+		qcom,shbatt-pm-vadc = <&pm8937_vadc>;
+		qcom,shbatt-pmi-vadc = <&pmi8950_vadc>;
+		status = "ok";
+	};
+};

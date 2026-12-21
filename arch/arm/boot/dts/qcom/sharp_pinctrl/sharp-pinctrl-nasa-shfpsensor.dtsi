@@ -1,0 +1,85 @@
+/* Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	tlmm: pinctrl@1000000 {
+		compatible = "qcom,msm8937-pinctrl";
+		reg = <0x1000000 0x300000>;
+		interrupts = <0 208 0>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+
+		/*****************************************/
+		/*  pinctrl customize setting            */
+		/*****************************************/
+		vfsspi_drdy: vfsspi_drdy {
+			mux {
+				pins = "gpio48";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio48";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+		vfsspi_sleep: vfsspi_sleep {
+			mux {
+				pins = "gpio92";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio92";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+		vfsspi_sleep_ctrl {
+			vfsspi_sleep_assert: vfsspi_sleep_assert {
+				mux {
+					pins = "gpio92";
+					function = "gpio";
+				};
+				config {
+					pins = "gpio92";
+					drive-strength = <2>;
+					output-low;
+				};
+			};
+			vfsspi_sleep_negate: vfsspi_sleep_negate {
+				mux {
+					pins = "gpio92";
+					function = "gpio";
+				};
+				config {
+					pins = "gpio92";
+					drive-strength = <2>;
+					output-high;
+				};
+			};
+		};
+		vfsspi_vcc_power_en: vfsspi_vcc_power_en {
+			mux {
+				pins = "gpio61";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio61";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+};
+

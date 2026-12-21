@@ -1,0 +1,181 @@
+/*
+ * Copyright (c) 2016, Sharp Inc. All rights reserved.
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*****************************************/
+/*  Add SHARP include                    */
+/*****************************************/
+#include "sharp_pinctrl/sharp-pinctrl-rome.dtsi"
+#include "sharp-shdisp-rome.dtsi"
+
+/ {
+	firmware: firmware {
+		android {
+			fstab {
+				vendor {
+					fsmgr_flags = "wait,verify,slotselect";
+				};
+				system {
+					status = "disabled";
+				};
+				odm {
+					fsmgr_flags = "wait,verify,slotselect";
+				};
+				oem {
+					fsmgr_flags = "wait,verify,slotselect";
+				};
+
+			};
+		};
+	};
+};
+
+&soc {
+	/**************************************/
+	/* BLSP#1(BLSP1 SPI1)                 */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#2(BLSP1 I2C2)                 */
+	/**************************************/
+	i2c@78B6000 {
+		status = "ok";
+	};
+
+	/**************************************/
+	/* BLSP#3(BLSP1 SPI3)                 */
+	/**************************************/
+	spi@78B7000 {
+		status = "ok";
+		synaptics_ts@0 {
+			status = "ok";
+			compatible = "synaptics_ts";
+			reg = <0>;
+			spi-max-frequency = <400000>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <65 0>;
+			spi-cpol;
+			spi-cpha;
+			/* user defined property */
+			synaptics_ts,rst_pin = <&tlmm 64 0>;
+			synaptics_ts,vddh-supply = <&pm8937_l10>;
+			synaptics_ts,tp_pwr_en = <&tlmm 59 0>;
+			synaptics_ts,test_mode_gpio = <&tlmm 133 0>;
+			synaptics_ts,tp_spi_mosi = <&tlmm 8 0>;
+			synaptics_ts,tp_spi_miso = <&tlmm 9 0>;
+			synaptics_ts,tp_spi_cs_n = <&tlmm 10 0>;
+			synaptics_ts,tp_spi_clk = <&tlmm 11 0>;
+			pinctrl-names = "test_mode_pull_up", "test_mode_pull_down",
+							"esd_spi","esd_gpio";
+			pinctrl-0 = <&synaptics_ts_test_mode_pull_up>;
+			pinctrl-1 = <&synaptics_ts_test_mode_pull_down>;
+			pinctrl-2 = <&synaptics_ts_esd_spi &synaptics_ts_esd_miso_spi>;
+			pinctrl-3 = <&synaptics_ts_esd_gpio &synaptics_ts_esd_miso_gpio>;
+		};
+	};
+
+	/**************************************/
+	/* BLSP#4(BLSP1 SPI4)                 */
+	/**************************************/
+	spi@78B8000 {
+		status = "ok";
+	};
+
+	/**************************************/
+	/* BLSP#5(NOT USE)                    */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#6(NOT USE)                    */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#7(NOT USE)                    */
+	/**************************************/
+
+	/**************************************/
+	/* BLSP#8(BLSP2 I2C4)                 */
+	/**************************************/
+	i2c@7AF8000 {
+		status = "ok";
+	};
+
+	/*---------------------------------------*/
+	/*  Audio Codec Driver                   */
+	/*---------------------------------------*/
+	sound {
+		qcom,model = "msm8952-snd-card-rome";
+		sharp,jack-lineout-report = "notsend";
+
+		qcom,audio-routing =
+			"RX_BIAS", "MCLK",
+			"SPK_RX_BIAS", "MCLK",
+			"INT_LDO_H", "MCLK",
+			"MIC BIAS External", "Handset Mic",
+			"MIC BIAS External2", "Headset Mic",
+			"AMIC1", "MIC BIAS External",
+			"AMIC2", "MIC BIAS External2";
+
+		qcom,msm-gpios =
+			"pri_i2s";
+		qcom,pinctrl-names =
+			"all_off",
+			"pri_i2s_act";
+		pinctrl-names =
+			"all_off",
+			"pri_i2s_act";
+		pinctrl-0 = <&cdc_pdm_lines_sus &cdc_pdm_lines_2_sus>;
+		pinctrl-1 = <&cdc_pdm_lines_act &cdc_pdm_lines_2_act>;
+		/delete-property/ pinctrl-2;
+		/delete-property/ pinctrl-3;
+		/delete-property/ pinctrl-4;
+		/delete-property/ pinctrl-5;
+		/delete-property/ pinctrl-6;
+		/delete-property/ pinctrl-7;
+
+		qcom,msm-mbhc-hphl-swh = <1>;
+		qcom,msm-micbias1-ext-cap;
+
+		/delete-property/ qcom,cdc-us-euro-gpios;
+		/delete-property/ qcom,hdmi-dba-codec-rx;
+	};
+
+/* SH_USB_DRIVER -> */
+	usb_otg: usb@78db000 {
+		qcom,hsusb-otg-phy-init-seq =
+			<0x73 0x80 0x3F 0x81 0x33 0x82 0xffffffff>;
+	};
+/* SH_USB_DRIVER <- */
+
+	snfc_en {
+		compatible = "snfc_en";
+		qcom,nfc-nint   = <&tlmm 62 0x00>;
+		qcom,nfc-status = <&tlmm 63 0x00>;
+		pinctrl-names = "nfc_pon_active","nfc_pon_suspend",
+						"nfc_status_active","nfc_status_suspend";
+		pinctrl-0 = <&nfc_pon_active>;
+		pinctrl-1 = <&nfc_pon_suspend>;
+		pinctrl-2 = <&nfc_status_active>;
+		pinctrl-3 = <&nfc_status_suspend>;
+	};
+
+	sharp,sh_smd_read{
+		status = "ok";
+		compatible = "sharp,sh_smd_read";
+	};
+
+};
+
+#include "sharp-rome-vib.dtsi"
+#include "sharp-rome-chg-param.dtsi"
+#include "sharp-rome-camera-sensor.dtsi"

@@ -1,0 +1,43 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+&soc {
+	sharp-leds {
+		compatible = "gpio-leds";
+		pwm_gpio = <&pmi8950_gpios 1 0>;
+		default-pause-hi-ms = <131>;
+		default-pause-lo-ms = <4869>;
+		pwms = <&pmi8950_pwm 0 0>;
+
+		leds@1 {
+			label = "red";
+			gpios = <&tlmm 42 0>;
+			default-state = "off";
+			retain-state-suspended;
+		};
+		leds@2 {
+			label = "green";
+			gpios = <&tlmm 46 0>;
+			default-state = "off";
+			retain-state-suspended;
+		};
+		leds@3 {
+			label = "blue";
+			gpios = <&tlmm 60 0>;
+			default-state = "off";
+			retain-state-suspended;
+		};
+	};
+};
+
+&pmi8950_pwm {
+	status = "okay";
+};

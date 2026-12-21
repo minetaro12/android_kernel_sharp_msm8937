@@ -1,0 +1,89 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	tlmm: pinctrl@1000000 {
+		compatible = "qcom,msm8937-pinctrl";
+		reg = <0x1000000 0x300000>;
+		interrupts = <0 208 0>;
+
+		synaptics_ts_test_mode_pull_up: synaptics_ts_test_mode_pull_up {
+			config {
+				pins = "gpio133";
+				drive-strength = <2>;
+				bias-pull-up;
+			};
+		};
+
+		synaptics_ts_test_mode_pull_down: synaptics_ts_test_mode_pull_down {
+			config {
+				pins = "gpio133";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+
+		synaptics_ts_esd_spi: synaptics_ts_esd_spi {
+			mux {
+				pins = "gpio8", "gpio10", "gpio11";
+				function = "blsp_spi3";
+			};
+
+			config {
+				pins = "gpio8", "gpio10", "gpio11";
+				drive-strength = <2>;
+				bias-disable = <0>; /* No PULL */
+			};
+		};
+
+		synaptics_ts_esd_gpio: synaptics_ts_esd_gpio {
+			mux {
+				pins = "gpio8", "gpio10", "gpio11";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio8", "gpio10", "gpio11";
+				drive-strength = <2>;
+				bias-disable = <0>; /* No PULL */
+			};
+		};
+
+		synaptics_ts_esd_miso_spi: synaptics_ts_esd_miso_spi {
+			mux {
+				pins = "gpio9";
+				function = "blsp_spi3";
+			};
+
+			config {
+				pins = "gpio9";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+
+		synaptics_ts_esd_miso_gpio: synaptics_ts_esd_miso_gpio {
+			mux {
+				pins = "gpio9";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio9";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+
+	};
+};
+

@@ -1,0 +1,151 @@
+/*
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*****************************************/
+/*  pm8937-gpios: qpnp-pin               */
+/*****************************************/
+
+&pm8937_gpios {
+
+	gpio@c000 { /* GPIO_01 */
+	};
+
+	gpio@c100 { /* GPIO_02 */
+	};
+
+	gpio@c200 { /* GPIO_03 */
+	};
+
+	gpio@c300 { /* GPIO_04 */
+	};
+
+	gpio@c400 { /* GPIO_05 */
+	};
+
+	gpio@c500 { /* GPIO_06 */
+	};
+
+	gpio@c600 { /* GPIO_07 */
+	};
+
+	gpio@c700 { /* GPIO_08 */
+	};
+
+};
+
+/*****************************************/
+/*  pm8937-mpps: qpnp-pin                */
+/*****************************************/
+
+&pm8937_mpps {
+
+	mpp@a000 { /* MPP_01 */
+	};
+
+	mpp@a100 { /* MPP_02 */
+	};
+
+	mpp@a200 { /* MPP_03 */
+	};
+
+	mpp@a300 { /* MPP_04 */
+	};
+
+};
+/*****************************************/
+/*  pm8937: rpm-regulator                */
+/*****************************************/
+//&pm8937_l1 { /* 8950_l1 */
+//};
+
+&pm8937_l2 { /* 8950_l2 */
+};
+
+//&pm8937_l3 { /* 8950_l3 */
+//};
+
+//&pm8937_l4 { /* 8950_l4 */
+//};
+
+&pm8937_l5 { /* 8950_l5 */
+};
+
+&pm8937_l6 { /* 8950_l6 */
+};
+
+&pm8937_l7 { /* 8950_l7 */
+};
+
+&pm8937_l8 { /* 8950_l8 */
+};
+
+&pm8937_l9 { /* 8950_l9 */
+};
+
+&pm8937_l10 { /* 8950_l10 */
+};
+
+&pm8937_l11 { /* 8950_l11 */
+};
+
+&pm8937_l12 { /* 8950_l12 */
+};
+
+&pm8937_l13 { /* 8950_l13 */
+};
+
+&pm8937_l14 { /* 8950_l14 */
+};
+
+&pm8937_l15 { /* 8950_l15 */
+};
+
+&pm8937_l16 { /* 8950_l16 */
+};
+
+&pm8937_l17 { /* 8950_l17 */
+};
+
+//&pm8937_l18 { /* 8950_l18 */
+//};
+
+&pm8937_l19 { /* 8950_l19 */
+};
+
+//&pm8937_l20 { /* 8950_l20 */
+//};
+
+//&pm8937_l21 { /* 8950_l21 */
+//};
+
+&pm8937_l22 { /* 8950_l22 */
+};
+
+&pm8937_l23 { /* 8950_l23 */
+};
+
+
+/*****************************************/
+/*  qpnp-adc-voltage                     */
+/*****************************************/
+
+&pm8937_vadc {
+};
+
+
+/*****************************************/
+/*  qpnp-vadc-tm                         */
+/*****************************************/
+
+&pm8937_adc_tm {
+};

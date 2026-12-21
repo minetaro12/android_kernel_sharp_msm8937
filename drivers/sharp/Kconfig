@@ -1,0 +1,13 @@
+#
+# SHARP configuration
+#
+
+menu "SHARP Device Drivers"
+
+#/* SH_AUDIO_DRIVER -> */ /* A-002 */
+source "drivers/sharp/shaudio/Kconfig"
+#/* SH_AUDIO_DRIVER <- */ /* A-002 */
+
+source "drivers/sharp/shsensor_hub/ml630q790/Kconfig"
+
+endmenu

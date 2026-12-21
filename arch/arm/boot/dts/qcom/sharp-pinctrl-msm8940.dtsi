@@ -1,0 +1,409 @@
+/*
+ * Copyright (c) 2016, Sharp Inc. All rights reserved.
+ * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	tlmm: pinctrl@1000000 {
+		compatible = "qcom,msm8937-pinctrl";
+		reg = <0x1000000 0x300000>;
+		interrupts = <0 208 0>;
+
+		/*****************************************/
+		/*  pinctrl customize setting            */
+		/*****************************************/
+		tlmm_gpio_key {
+			gpio_key_active: gpio_key_active {
+				mux {
+					pins = "gpio91";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio91";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			gpio_key_suspend: gpio_key_suspend {
+				mux {
+					pins = "gpio91";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio91";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+		};
+
+		pmx_mdss: pmx_mdss {
+			mdss_dsi_active: mdss_dsi_active {
+				mux {
+					pins = "gpio60";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio60";
+					drive-strength = <8>; /* 8 mA */
+					bias-disable = <0>; /* no pull */
+					output-high;
+				};
+			};
+			mdss_dsi_suspend: mdss_dsi_suspend {
+				mux {
+					pins = "gpio60";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio60";
+					drive-strength = <2>; /* 2 mA */
+					bias-pull-down; /* pull down */
+					input-enable;
+				};
+			};
+		};
+
+		/*****************************************/
+		/*  UART/Serial                          */
+		/*****************************************/
+
+		/*****************************************/
+		/*  I2C                                  */
+		/*****************************************/
+		blsp1_i2c_2 {
+			blsp1_i2c_2_active: blsp1_i2c_2_active {
+				/* active state */
+				mux {
+					pins = "gpio6", "gpio7";
+					function = "blsp_i2c2";
+				};
+
+				config {
+					pins = "gpio6", "gpio7";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+
+			blsp1_i2c_2_sleep: blsp1_i2c_2_sleep {
+				/* suspended state */
+				mux {
+					pins = "gpio6", "gpio7";
+					function = "blsp_i2c2";
+				};
+
+				config {
+					pins = "gpio6", "gpio7";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+		};
+
+		blsp2_i2c_1 {
+			blsp2_i2c_1_active: blsp2_i2c_1_active {
+				mux {
+					pins = "gpio18", "gpio19";
+					function = "blsp_i2c5";
+				};
+
+				config {
+					pins = "gpio18", "gpio19";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+
+			blsp2_i2c_1_sleep: blsp2_i2c_1_sleep {
+				mux {
+					pins = "gpio18", "gpio19";
+					function = "blsp_i2c5";
+				};
+
+				config {
+					pins = "gpio18", "gpio19";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+		};
+
+		blsp2_i2c_4 {
+			blsp2_i2c_4_active: blsp2_i2c_4_active {
+				mux {
+					pins = "gpio98", "gpio99";
+					function = "blsp_i2c8";
+				};
+
+				config {
+					pins = "gpio98", "gpio99";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+
+			blsp2_i2c_4_sleep: blsp2_i2c_4_sleep {
+				mux {
+					pins = "gpio98", "gpio99";
+					function = "blsp_i2c8";
+				};
+
+				config {
+					pins = "gpio98", "gpio99";
+					drive-strength = <4>;
+					bias-disable;
+				};
+			};
+		};
+
+		/*****************************************/
+		/*  SPI                                  */
+		/*****************************************/
+		blsp1_spi_1 {
+			blsp1_spi_1_active: blsp1_spi_1_active {
+				mux {
+					pins = "gpio0", "gpio2", "gpio3";
+					function = "blsp_spi1";
+				};
+
+				config {
+					pins = "gpio0", "gpio2", "gpio3";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_1_sleep: blsp1_spi_1_sleep {
+				mux {
+					pins = "gpio0", "gpio2", "gpio3";
+					function = "blsp_spi1";
+				};
+
+				config {
+					pins = "gpio0", "gpio2", "gpio3";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_1_miso_active: blsp1_spi_1_miso_active {
+				mux {
+					pins = "gpio1";
+					function = "blsp_spi1";
+				};
+
+				config {
+					pins = "gpio1";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			blsp1_spi_1_miso_sleep: blsp1_spi_1_miso_sleep {
+				mux {
+					pins = "gpio1";
+					function = "blsp_spi1";
+				};
+
+				config {
+					pins = "gpio1";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+		};
+
+		blsp1_spi_3 {
+			blsp1_spi_3_active: blsp1_spi_3_active {
+				mux {
+					pins = "gpio8", "gpio10", "gpio11";
+					function = "blsp_spi3";
+				};
+
+				config {
+					pins = "gpio8", "gpio10", "gpio11";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_3_sleep: blsp1_spi_3_sleep {
+				mux {
+					pins = "gpio8", "gpio10", "gpio11";
+					function = "blsp_spi3";
+				};
+
+				config {
+					pins = "gpio8", "gpio10", "gpio11";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_3_miso_active: blsp1_spi_3_miso_active {
+				mux {
+					pins = "gpio9";
+					function = "blsp_spi3";
+				};
+
+				config {
+					pins = "gpio9";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			blsp1_spi_3_miso_sleep: blsp1_spi_3_miso_sleep {
+				mux {
+					pins = "gpio9";
+					function = "blsp_spi3";
+				};
+
+				config {
+					pins = "gpio9";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+		};
+
+		blsp1_spi_4 {
+			blsp1_spi_4_cs_active: blsp1_spi_4_cs_active {
+				mux {
+					pins = "gpio14";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio14";
+					drive-strength = <6>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_4_cs_sleep: blsp1_spi_4_cs_sleep {
+				mux {
+					pins = "gpio14";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio14";
+					drive-strength = <6>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_4_active: blsp1_spi_4_active {
+				mux {
+					pins = "gpio12", "gpio15";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio12", "gpio15";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_4_sleep: blsp1_spi_4_sleep {
+				mux {
+					pins = "gpio12", "gpio15";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio12", "gpio15";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp1_spi_4_miso_active: blsp1_spi_4_miso_active {
+				mux {
+					pins = "gpio13";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio13";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			blsp1_spi_4_miso_sleep: blsp1_spi_4_miso_sleep {
+				mux {
+					pins = "gpio13";
+					function = "blsp_spi4";
+				};
+
+				config {
+					pins = "gpio13";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+		};
+
+		blsp2_spi_2 {
+			blsp2_spi_2_active: blsp2_spi_2_active {
+				mux {
+					pins = "gpio20", "gpio22", "gpio23";
+					function = "blsp_spi6";
+				};
+
+				config {
+					pins = "gpio20", "gpio22", "gpio23";
+					drive-strength = <2>;
+					bias-disable = <0>; /* No PULL */
+				};
+			};
+
+			blsp2_spi_2_sleep: blsp2_spi_2_sleep {
+				mux {
+					pins = "gpio20", "gpio22", "gpio23";
+					function = "blsp_spi6";
+				};
+
+				config {
+					pins = "gpio20", "gpio22", "gpio23";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			blsp2_spi_2_miso_active: blsp2_spi_2_miso_active {
+				mux {
+					pins = "gpio21";
+					function = "blsp_spi6";
+				};
+
+				config {
+					pins = "gpio21";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+		};
+
+	};
+};
+
